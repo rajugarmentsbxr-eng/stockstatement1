@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S K GARMENT - Stock Statement</title>
+    <!-- Load Tailwind CSS for responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        /* Clean number input styling (hide spin arrows) */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Print Styles - Makes PDF look exactly like a clean B&W Stock Statement */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                border-radius: 0 !important;
+            }
+            .print-table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+                font-size: 11px !important;
+            }
+            .print-table th,
+            .print-table td {
+                border: 1px solid #000000 !important;
+                padding: 3px 6px !important;
+                color: #000000 !important;
+            }
+            .print-table th {
+                background-color: #e5e7eb !important;
+                font-weight: 700 !important;
+            }
+            .print-input {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                font-size: 11px !important;
+                color: #000000 !important;
+                appearance: none !important;
+                -webkit-appearance: none !important;
+            }
+            .print-select {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                appearance: none !important;
+                -webkit-appearance: none !important;
+                font-size: 11px !important;
+                color: #000000 !important;
+            }
+            .print-date-input {
+                border: none !important;
+                border-bottom: 1px solid #000000 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                padding: 0 4px !important;
+                font-size: 12px !important;
+            }
+            .header-title {
+                font-size: 22px !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-4 px-2 sm:px-6 text-slate-800">
+
+    <!-- Main Container / Printable Sheet -->
+    <div class="print-container max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-8">
+
+        <!-- Action Toolbar (Hidden when Printing) -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Auto-Calculator Active
+                </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="resetBtn" type="button" class="px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Reset to Default
+                </button>
+                <button id="printBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    Print / Save PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Firm Header -->
+        <div class="text-center mb-5">
+            <h1 class="header-title text-2xl sm:text-3xl font-extrabold tracking-wide text-slate-900 uppercase">S K GARMENT</h1>
+            <p class="text-sm sm:text-base font-bold text-slate-800 mt-0.5">Pro.: Md. Nehal Akhtar</p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Ram Chandra Market, Thatheri Bazar, Buxar, Bihar</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-800 mt-0.5">GST No.: <span class="font-semibold">10AGHPA9927D1ZV</span></p>
+            <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-slate-900 underline underline-offset-4 mt-3">STOCK STATEMENT</h2>
+        </div>
+
+        <!-- Stock Table Wrapper -->
+        <div class="overflow-x-auto -mx-1 sm:mx-0">
+            <table class="print-table w-full border-collapse border border-slate-300 text-xs sm:text-sm">
+                <thead>
+                    <tr class="bg-slate-200 text-slate-900">
+                        <th class="border border-slate-300 px-2 py-2.5 text-center w-10 sm:w-12">S.No</th>
+                        <th class="border border-slate-300 px-2 sm:px-3 py-2.5 text-left min-w-[130px]">Item</th>
+                        <th class="border border-slate-300 px-2 py-2.5 text-right w-20 sm:w-24">Rate (₹)</th>
+                        <th class="border border-slate-300 px-2 py-2.5 text-center w-28 sm:w-36">Qty (Pcs/Box)</th>
+                        <th class="border border-slate-300 px-2 sm:px-3 py-2.5 text-right w-24 sm:w-28">Amount (₹)</th>
+                        <th class="no-print border border-slate-300 px-1.5 py-2.5 text-center w-10">Del</th>
+                    </tr>
+                </thead>
+                <tbody id="stockTableBody">
+                    <!-- Rows populated dynamically by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Add Item Button (Hidden on Print) -->
+        <div class="no-print mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <button id="addItemBtn" type="button" class="w-full sm:w-auto px-5 py-3 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+                + Add Item
+            </button>
+            <p class="text-xs text-slate-500 text-center sm:text-right">
+                Total Items: <strong id="totalItemsCount" class="text-slate-800">27</strong>
+            </p>
+        </div>
+
+        <!-- Summary & Signatures Footer -->
+        <div class="mt-6 pt-4 border-t-2 border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div class="text-base sm:text-lg font-extrabold text-slate-900">
+                    Grand Total: <span id="grandTotalDisplay" class="text-indigo-700 print:text-black">₹0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 text-sm text-slate-800 mt-4">
+                <div class="flex items-center gap-2">
+                    <label for="statementDate" class="font-semibold whitespace-nowrap">Date:</label>
+                    <input type="text" id="statementDate" placeholder="DD/MM/YYYY" class="print-date-input border-b border-slate-500 focus:border-indigo-600 focus:outline-none px-1 py-0.5 w-36 bg-transparent text-slate-900">
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-semibold whitespace-nowrap">Proprietor's Signature:</span>
+                    <span class="inline-block border-b border-slate-700 w-44 sm:w-52 h-5"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (No browser confirm/alert) -->
+    <div id="resetModal" class="no-print fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 border border-slate-200">
+            <h3 class="text-base font-bold text-slate-900">Reset to Default List?</h3>
+            <p class="text-sm text-slate-600 mt-1.5">This will restore all 27 original items and clear any custom changes you made.</p>
+            <div class="flex justify-end gap-2 mt-5">
+                <button id="cancelResetBtn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl cursor-pointer">Cancel</button>
+                <button id="confirmResetBtn" type="button" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl cursor-pointer">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default 27 items from S K GARMENT stock statement
+        const DEFAULT_ITEMS = [
+            { name: "Jeans", rate: 300, qty: 1000, unit: "Pcs" },
+            { name: "TS", rate: 120, qty: 1250, unit: "Pcs" },
+            { name: "TS Set", rate: 150, qty: 933, unit: "Pcs" },
+            { name: "Gamcha", rate: 80, qty: 625, unit: "Pcs" },
+            { name: "Lungi", rate: 80, qty: 688, unit: "Pcs" },
+            { name: "Shirt", rate: 150, qty: 567, unit: "Pcs" },
+            { name: "Half Pant", rate: 70, qty: 1572, unit: "Pcs" },
+            { name: "Pajama", rate: 100, qty: 1700, unit: "Pcs" },
+            { name: "Kurta Pajama", rate: 280, qty: 1000, unit: "Pcs" },
+            { name: "Bra", rate: 55, qty: 909, unit: "Pcs" },
+            { name: "Kaccha", rate: 620, qty: 887, unit: "Pcs" },
+            { name: "Ganji", rate: 440, qty: 1250, unit: "Pcs" },
+            { name: "Babasuit", rate: 130, qty: 769, unit: "Pcs" },
+            { name: "Bloomer", rate: 220, qty: 682, unit: "Pcs" },
+            { name: "Towel", rate: 80, qty: 625, unit: "Pcs" },
+            { name: "Kurti", rate: 150, qty: 733, unit: "Pcs" },
+            { name: "Rumal", rate: 20, qty: 1250, unit: "Pcs" },
+            { name: "School Pant", rate: 250, qty: 200, unit: "Pcs" },
+            { name: "School Shirt", rate: 200, qty: 400, unit: "Pcs" },
+            { name: "School Skirt", rate: 150, qty: 300, unit: "Pcs" },
+            { name: "Bol Bam TS+Pant", rate: 270, qty: 1000, unit: "Pcs" },
+            { name: "Cardigan", rate: 208.33, qty: 1200, unit: "Pcs" },
+            { name: "Topi", rate: 35, qty: 2000, unit: "Pcs" },
+            { name: "Jacket", rate: 516.67, qty: 600, unit: "Pcs" },
+            { name: "Inner", rate: 480, qty: 500, unit: "Box" },
+            { name: "Chiter", rate: 300, qty: 200, unit: "Pcs" },
+            { name: "Jeans (New)", rate: 220, qty: 2900, unit: "Pcs" }
+        ];
+
+        // Working state
+        let items = [];
+
+        const tableBody = document.getElementById("stockTableBody");
+        const grandTotalDisplay = document.getElementById("grandTotalDisplay");
+        const totalItemsCount = document.getElementById("totalItemsCount");
+        const addItemBtn = document.getElementById("addItemBtn");
+        const printBtn = document.getElementById("printBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const resetModal = document.getElementById("resetModal");
+        const cancelResetBtn = document.getElementById("cancelResetBtn");
+        const confirmResetBtn = document.getElementById("confirmResetBtn");
+        const statementDate = document.getElementById("statementDate");
+
+        // Format number using Indian Numbering System (e.g. 3,00,000)
+        function formatINR(num) {
+            const rounded = Math.round(num || 0);
+            return rounded.toLocaleString("en-IN");
+        }
+
+        // Save current items to localStorage so user doesn't lose changes on refresh
+        function saveState() {
+            try {
+                localStorage.setItem("sk_garment_stock_items", JSON.stringify(items));
+            } catch (e) {
+                // Ignore storage errors in restricted contexts
+            }
+        }
+
+        // Load saved items or fallback to default list
+        function loadState() {
+            try {
+                const saved = localStorage.getItem("sk_garment_stock_items");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        items = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                // Fallback to defaults
+            }
+            items = DEFAULT_ITEMS.map(item => ({ ...item }));
+        }
+
+        // Calculate row amount & update grand total without re-rendering inputs (preserves cursor focus)
+        function recalculateTotals() {
+            let grandTotal = 0;
+            items.forEach((item, index) => {
+                const rate = parseFloat(item.rate) || 0;
+                const qty = parseFloat(item.qty) || 0;
+                const amount = Math.round(rate * qty);
+                grandTotal += amount;
+
+                const amountCell = document.getElementById(`amount-${index}`);
+                if (amountCell) {
+                    amountCell.textContent = formatINR(amount);
+                }
+            });
+
+            grandTotalDisplay.textContent = "₹" + formatINR(grandTotal);
+            totalItemsCount.textContent = items.length;
+            saveState();
+        }
+
+        // Render entire stock table
+        function renderTable() {
+            tableBody.innerHTML = "";
+
+            items.forEach((item, index) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50 transition-colors";
+
+                // S.No Cell
+                const tdSno = document.createElement("td");
+                tdSno.className = "border border-slate-300 px-2 py-1.5 text-center font-medium text-slate-700";
+                tdSno.textContent = index + 1;
+
+                // Item Name Cell
+                const tdName = document.createElement("td");
+                tdName.className = "border border-slate-300 px-1.5 py-1";
+                const nameInput = document.createElement("input");
+                nameInput.type = "text";
+                nameInput.value = item.name;
+                nameInput.placeholder = "Item name";
+                nameInput.className = "print-input w-full px-1.5 py-1 text-slate-900 font-medium rounded border border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:outline-none";
+                nameInput.addEventListener("input", (e) => {
+                    items[index].name = e.target.value;
+                    saveState();
+                });
+                tdName.appendChild(nameInput);
+
+                // Rate Cell
+                const tdRate = document.createElement("td");
+                tdRate.className = "border border-slate-300 px-1.5 py-1";
+                const rateInput = document.createElement("input");
+                rateInput.type = "number";
+                rateInput.step = "any";
+                rateInput.min = "0";
+                rateInput.value = item.rate;
+                rateInput.placeholder = "0";
+                rateInput.className = "print-input w-full px-1.5 py-1 text-right text-slate-900 rounded border border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:outline-none";
+                rateInput.addEventListener("input", (e) => {
+                    items[index].rate = e.target.value;
+                    recalculateTotals();
+                });
+                tdRate.appendChild(rateInput);
+
+                // Qty + Unit Cell
+                const tdQty = document.createElement("td");
+                tdQty.className = "border border-slate-300 px-1.5 py-1";
+                const qtyWrap = document.createElement("div");
+                qtyWrap.className = "flex items-center justify-center gap-1";
+
+                const qtyInput = document.createElement("input");
+                qtyInput.type = "number";
+                qtyInput.step = "any";
+                qtyInput.min = "0";
+                qtyInput.value = item.qty;
+                qtyInput.placeholder = "0";
+                qtyInput.className = "print-input w-16 sm:w-20 px-1 py-1 text-center text-slate-900 rounded border border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:outline-none";
+                qtyInput.addEventListener("input", (e) => {
+                    items[index].qty = e.target.value;
+                    recalculateTotals();
+                });
+
+                const unitSelect = document.createElement("select");
+                unitSelect.className = "print-select text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded px-1 py-1 focus:outline-none cursor-pointer";
+                ["Pcs", "Box"].forEach(u => {
+                    const opt = document.createElement("option");
+                    opt.value = u;
+                    opt.textContent = u;
+                    if (item.unit === u) opt.selected = true;
+                    unitSelect.appendChild(opt);
+                });
+                unitSelect.addEventListener("change", (e) => {
+                    items[index].unit = e.target.value;
+                    saveState();
+                });
+
+                qtyWrap.appendChild(qtyInput);
+                qtyWrap.appendChild(unitSelect);
+                tdQty.appendChild(qtyWrap);
+
+                // Amount Cell
+                const tdAmount = document.createElement("td");
+                tdAmount.id = `amount-${index}`;
+                tdAmount.className = "border border-slate-300 px-2 sm:px-3 py-1.5 text-right font-semibold text-slate-900 tabular-nums";
+                tdAmount.textContent = formatINR((parseFloat(item.rate) || 0) * (parseFloat(item.qty) || 0));
+
+                // Delete Cell (Hidden on Print)
+                const tdDel = document.createElement("td");
+                tdDel.className = "no-print border border-slate-300 px-1 py-1 text-center";
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.title = "Delete Item";
+                delBtn.className = "p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer";
+                delBtn.innerHTML = `<svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
+                delBtn.addEventListener("click", () => {
+                    items.splice(index, 1);
+                    renderTable();
+                });
+                tdDel.appendChild(delBtn);
+
+                tr.appendChild(tdSno);
+                tr.appendChild(tdName);
+                tr.appendChild(tdRate);
+                tr.appendChild(tdQty);
+                tr.appendChild(tdAmount);
+                tr.appendChild(tdDel);
+
+                tableBody.appendChild(tr);
+            });
+
+            recalculateTotals();
+        }
+
+        // Add new blank row at the bottom and focus Item Name
+        addItemBtn.addEventListener("click", () => {
+            items.push({ name: "", rate: "", qty: "", unit: "Pcs" });
+            renderTable();
+            const lastRowInputs = tableBody.querySelectorAll("tr:last-child input[type='text']");
+            if (lastRowInputs.length > 0) {
+                lastRowInputs[0].focus();
+                lastRowInputs[0].scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        });
+
+        // Print / Save PDF
+        printBtn.addEventListener("click", () => {
+            window.print();
+        });
+
+        // Reset modal controls
+        resetBtn.addEventListener("click", () => {
+            resetModal.classList.remove("hidden");
+            resetModal.classList.add("flex");
+        });
+
+        cancelResetBtn.addEventListener("click", () => {
+            resetModal.classList.add("hidden");
+            resetModal.classList.remove("flex");
+        });
+
+        confirmResetBtn.addEventListener("click", () => {
+            items = DEFAULT_ITEMS.map(item => ({ ...item }));
+            renderTable();
+            resetModal.classList.add("hidden");
+            resetModal.classList.remove("flex");
+        });
+
+        // Set today's date in DD/MM/YYYY format as default placeholder/value
+        function initDate() {
+            const today = new Date();
+            const dd = String(today.getDate()).padStart(2, "0");
+            const mm = String(today.getMonth() + 1).padStart(2, "0");
+            const yyyy = today.getFullYear();
+            statementDate.value = `${dd}/${mm}/${yyyy}`;
+        }
+
+        // Initialize app on load
+        loadState();
+        initDate();
+        renderTable();
+    </script>
+</body>
+</html>
